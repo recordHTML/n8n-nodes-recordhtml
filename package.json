@@ -22,10 +22,10 @@
 	},
 	"repository": {
 		"type": "git",
-		"url": "git+https://github.com/pzagor2/n8n-nodes-recordhtml.git"
+		"url": "git+https://github.com/recordHTML/n8n-nodes-recordhtml.git"
 	},
 	"bugs": {
-		"url": "https://github.com/pzagor2/n8n-nodes-recordhtml/issues"
+		"url": "https://github.com/recordHTML/n8n-nodes-recordhtml/issues"
 	},
 	"scripts": {
 		"build": "n8n-node build",
