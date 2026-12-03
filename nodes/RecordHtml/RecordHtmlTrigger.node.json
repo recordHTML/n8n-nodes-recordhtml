@@ -1,0 +1,27 @@
+{
+	"node": "n8n-nodes-recordhtml.recordHtmlTrigger",
+	"nodeVersion": "1.0",
+	"codexVersion": "1.0",
+	"categories": ["Marketing & Content", "Utility"],
+	"alias": [
+		"html to video",
+		"html to mp4",
+		"html to gif",
+		"screen recording",
+		"video",
+		"banner",
+		"render"
+	],
+	"resources": {
+		"credentialDocumentation": [
+			{
+				"url": "https://recordhtml.com/n8n#connect"
+			}
+		],
+		"primaryDocumentation": [
+			{
+				"url": "https://recordhtml.com/n8n"
+			}
+		]
+	}
+}

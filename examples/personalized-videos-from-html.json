@@ -1,0 +1,75 @@
+{
+	"name": "RecordHTML: personalized videos from an HTML template",
+	"nodes": [
+		{
+			"parameters": {},
+			"name": "When clicking ‘Execute workflow’",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"id": "30a07877-2aac-5c83-a2d2-3d3147b4bd2c",
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"jsCode": "// One item per person. Replace this with rows from a spreadsheet, a CRM or an AI node.\nconst people = [\n  { name: 'Ada', offer: '20% off your next order' },\n  { name: 'Grace', offer: 'Free shipping this week' },\n];\n\nreturn people.map((person) => ({\n  json: {\n    ...person,\n    html: `<!doctype html>\n<html>\n  <head>\n    <meta charset=\"utf-8\" />\n    <style>\n      html, body { margin: 0; height: 100%; }\n      body { display: grid; place-items: center; background: #1e2433; color: #fff; font: 600 64px/1.2 system-ui, sans-serif; text-align: center; }\n      h1 { margin: 0; opacity: 0; transform: translateY(40px); animation: rise 1s 0.3s ease-out forwards; }\n      p { margin: 24px 0 0; font-size: 40px; font-weight: 400; color: #fca5a5; opacity: 0; animation: rise 1s 1.3s ease-out forwards; }\n      @keyframes rise { to { opacity: 1; transform: none; } }\n    </style>\n  </head>\n  <body>\n    <div>\n      <h1>Hi ${person.name}!</h1>\n      <p>${person.offer}</p>\n    </div>\n  </body>\n</html>`,\n  },\n}));"
+			},
+			"name": "Build the HTML for each person",
+			"type": "n8n-nodes-base.code",
+			"typeVersion": 2,
+			"id": "75bb1f2c-2849-5339-a1f2-d2c5f789f5a3",
+			"position": [260, 0]
+		},
+		{
+			"parameters": {
+				"resource": "recording",
+				"operation": "create",
+				"source": "html",
+				"html": "={{ $json.html }}",
+				"width": 1080,
+				"height": 1080,
+				"durationSec": 5,
+				"format": "mp4",
+				"wait": true,
+				"download": true,
+				"binaryPropertyName": "data",
+				"options": {},
+				"runOptions": {
+					"idempotencyKey": "={{ $execution.id }}-{{ $itemIndex }}"
+				},
+				"simplify": true
+			},
+			"name": "Record a video for each",
+			"type": "n8n-nodes-recordhtml.recordHtml",
+			"typeVersion": 1,
+			"id": "48300469-de10-5ea0-863c-7bed8826bd46",
+			"position": [520, 0]
+		}
+	],
+	"connections": {
+		"When clicking ‘Execute workflow’": {
+			"main": [
+				[
+					{
+						"node": "Build the HTML for each person",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		},
+		"Build the HTML for each person": {
+			"main": [
+				[
+					{
+						"node": "Record a video for each",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

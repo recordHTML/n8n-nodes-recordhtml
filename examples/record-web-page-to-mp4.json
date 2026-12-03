@@ -1,0 +1,52 @@
+{
+	"name": "RecordHTML: record a web page to MP4",
+	"nodes": [
+		{
+			"parameters": {},
+			"name": "When clicking ‘Execute workflow’",
+			"type": "n8n-nodes-base.manualTrigger",
+			"typeVersion": 1,
+			"id": "59cca4e9-043d-5752-b367-f9e3cf5a014f",
+			"position": [0, 0]
+		},
+		{
+			"parameters": {
+				"resource": "recording",
+				"operation": "create",
+				"source": "url",
+				"url": "https://recordhtml.com/samples/nordlys-300x250.html",
+				"width": 300,
+				"height": 250,
+				"durationSec": 8,
+				"format": "mp4",
+				"wait": true,
+				"download": true,
+				"binaryPropertyName": "data",
+				"options": {},
+				"runOptions": {},
+				"simplify": true
+			},
+			"name": "Record the page",
+			"type": "n8n-nodes-recordhtml.recordHtml",
+			"typeVersion": 1,
+			"id": "a3e2d4e7-fcf9-5b26-a1e0-840878d90332",
+			"position": [260, 0]
+		}
+	],
+	"connections": {
+		"When clicking ‘Execute workflow’": {
+			"main": [
+				[
+					{
+						"node": "Record the page",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}

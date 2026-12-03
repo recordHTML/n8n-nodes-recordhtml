@@ -1,0 +1,64 @@
+{
+	"name": "n8n-nodes-recordhtml",
+	"version": "0.1.0",
+	"description": "n8n nodes for RecordHTML: record web pages, HTML and HTML5 ads as MP4, WebM, MOV or GIF video",
+	"license": "MIT",
+	"homepage": "https://recordhtml.com/n8n",
+	"keywords": [
+		"n8n-community-node-package",
+		"n8n",
+		"recordhtml",
+		"html to video",
+		"html to mp4",
+		"html to gif",
+		"video",
+		"screen recording",
+		"html5 ads"
+	],
+	"author": {
+		"name": "RecordHTML",
+		"email": "info@recordhtml.com",
+		"url": "https://recordhtml.com"
+	},
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/pzagor2/n8n-nodes-recordhtml.git"
+	},
+	"bugs": {
+		"url": "https://github.com/pzagor2/n8n-nodes-recordhtml/issues"
+	},
+	"scripts": {
+		"build": "n8n-node build",
+		"build:watch": "tsc --watch",
+		"dev": "n8n-node dev",
+		"lint": "n8n-node lint",
+		"lint:fix": "n8n-node lint --fix",
+		"test": "npm run build && node --test \"test/*.test.js\"",
+		"release": "n8n-node release",
+		"prepublishOnly": "n8n-node prerelease"
+	},
+	"files": [
+		"dist"
+	],
+	"n8n": {
+		"n8nNodesApiVersion": 1,
+		"strict": true,
+		"credentials": [
+			"dist/credentials/RecordHtmlApi.credentials.js"
+		],
+		"nodes": [
+			"dist/nodes/RecordHtml/RecordHtml.node.js",
+			"dist/nodes/RecordHtml/RecordHtmlTrigger.node.js"
+		]
+	},
+	"devDependencies": {
+		"@n8n/node-cli": "*",
+		"eslint": "9.32.0",
+		"prettier": "3.6.2",
+		"release-it": "^21.1.0",
+		"typescript": "5.9.2"
+	},
+	"peerDependencies": {
+		"n8n-workflow": "*"
+	}
+}

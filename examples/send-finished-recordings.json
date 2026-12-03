@@ -1,0 +1,43 @@
+{
+	"name": "RecordHTML: send every finished recording somewhere",
+	"nodes": [
+		{
+			"parameters": {
+				"events": ["job.ready"],
+				"download": true,
+				"binaryPropertyName": "data",
+				"simplify": true
+			},
+			"name": "When a recording is ready",
+			"type": "n8n-nodes-recordhtml.recordHtmlTrigger",
+			"typeVersion": 1,
+			"webhookId": "b6f0f6c8-2f1c-4c1e-9a53-7d2b1f0c9e11",
+			"id": "039eff5b-2386-5792-a9c8-3a6ae22cea28",
+			"position": [0, 0]
+		},
+		{
+			"parameters": {},
+			"name": "Upload or send the video here",
+			"type": "n8n-nodes-base.noOp",
+			"typeVersion": 1,
+			"id": "0227a21a-c2e2-58ee-b4ab-5ca94685fe6b",
+			"position": [260, 0]
+		}
+	],
+	"connections": {
+		"When a recording is ready": {
+			"main": [
+				[
+					{
+						"node": "Upload or send the video here",
+						"type": "main",
+						"index": 0
+					}
+				]
+			]
+		}
+	},
+	"settings": {
+		"executionOrder": "v1"
+	}
+}
