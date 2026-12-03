@@ -194,7 +194,7 @@ test('API answers become a message and a next step', () => {
 		'not_found',
 		'not_ready',
 		'idempotency_conflict',
-		'webhook_limit',
+		'too_many_webhooks',
 		'rate_limited',
 	]) {
 		const { message, description } = describeApiError(400, { error: code });

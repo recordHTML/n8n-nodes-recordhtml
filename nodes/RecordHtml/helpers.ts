@@ -241,7 +241,7 @@ export function describeApiError(
 				message: 'The HTML could not be published for recording',
 				description: 'Try again in a moment, or record a URL instead.',
 			};
-		case 'webhook_limit':
+		case 'too_many_webhooks':
 			return {
 				message: 'This account has the most webhooks it can have',
 				description: `Remove unused ones under Webhooks at ${SITE_URL}/settings/api.`,

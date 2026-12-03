@@ -183,7 +183,7 @@ export class RecordHtml implements INodeType {
 			try {
 				if (resource === 'account') {
 					returnData.push({
-						json: await apiCall.call(this, 'GET', '/account', { itemIndex: i }),
+						json: await apiCall.call(this, 'GET', '/me', { itemIndex: i }),
 						pairedItem: { item: i },
 					});
 				} else if (operation === 'estimate') {

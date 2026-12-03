@@ -50,7 +50,7 @@ export class RecordHtmlApi implements ICredentialType {
 	test: ICredentialTestRequest = {
 		request: {
 			baseURL: '={{$credentials.baseUrl.replace(/\\/+$/, "")}}',
-			url: '/v1/account',
+			url: '/v1/me',
 			method: 'GET',
 		},
 	};
