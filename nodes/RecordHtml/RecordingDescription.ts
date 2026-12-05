@@ -124,7 +124,7 @@ const requestFields: INodeProperties[] = [
 		displayName: 'Duration (Seconds)',
 		name: 'durationSec',
 		type: 'number',
-		typeOptions: { minValue: 1, maxValue: 300, numberPrecision: 2 },
+		typeOptions: { minValue: 1, maxValue: 600, numberPrecision: 2 },
 		required: true,
 		displayOptions: forRequest,
 		default: 10,
@@ -518,7 +518,7 @@ const createOptions: INodeProperties = {
 			typeOptions: { minValue: 10, maxValue: 3600 },
 			default: 600,
 			description:
-				"How long 'Wait for Completion' waits for one recording, the wait for a free slot included, before the item stops with a message. The recording itself keeps going.",
+				"How long 'Wait for Completion' waits for one recording, the wait for a free slot included, before the item stops with a message. The recording itself keeps going. Unset, it waits 10 minutes, or twice the duration plus 5 minutes for a recording longer than 2.5 minutes.",
 		},
 	],
 };

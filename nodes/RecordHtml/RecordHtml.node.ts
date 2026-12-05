@@ -147,7 +147,9 @@ export class RecordHtml implements INodeType {
 			for (let i = 0; i < items.length; i++) {
 				try {
 					const runOptions = this.getNodeParameter('runOptions', i, {}) as IDataObject;
-					const deadline = Date.now() + Number(runOptions.maxWaitSec ?? 600) * 1000;
+					// unset: 10 minutes, or twice the video plus 5 minutes for a long one (it records in real time, then encodes)
+					const durationSec = Number(this.getNodeParameter('durationSec', i, 0));
+					const deadline = Date.now() + Number(runOptions.maxWaitSec ?? Math.max(600, durationSec * 2 + 300)) * 1000;
 					const recording = await startRecording.call(this, requestOf(this, i), {
 						idempotencyKey: (runOptions.idempotencyKey as string | undefined) || undefined,
 						deadline,
