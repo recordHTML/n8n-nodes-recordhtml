@@ -571,13 +571,22 @@ const recordingLocator: INodeProperties = {
 
 const getFields: INodeProperties[] = [
 	{
-		displayName: 'Wait for Completion',
-		name: 'wait',
-		type: 'boolean',
+		displayName: 'Options',
+		name: 'options',
+		type: 'collection',
+		placeholder: 'Add option',
 		displayOptions: { show: { resource: ['recording'], operation: ['get'] } },
-		default: false,
-		description:
-			'Whether to wait until a recording that is still in progress has finished, for up to 10 minutes',
+		default: {},
+		options: [
+			{
+				displayName: 'Wait for Completion',
+				name: 'wait',
+				type: 'boolean',
+				default: false,
+				description:
+					'Whether to wait until a recording that is still in progress has finished, for up to 10 minutes',
+			},
+		],
 	},
 	{
 		displayName: 'Put Output File in Field',

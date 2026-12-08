@@ -221,7 +221,8 @@ export class RecordHtml implements INodeType {
 						let recording = (await apiCall.call(this, 'GET', `/jobs/${id}`, {
 							itemIndex: i,
 						})) as Recording;
-						if (this.getNodeParameter('wait', i, false)) {
+						const options = this.getNodeParameter('options', i, {}) as IDataObject;
+						if (options.wait) {
 							recording = await waitForRecording.call(this, id, {
 								deadline: Date.now() + GET_WAIT_MS,
 								itemIndex: i,

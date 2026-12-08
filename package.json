@@ -1,6 +1,6 @@
 {
 	"name": "n8n-nodes-recordhtml",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "n8n nodes for RecordHTML: record web pages, HTML and HTML5 ads as MP4, WebM, MOV or GIF video",
 	"license": "MIT",
 	"homepage": "https://recordhtml.com/n8n",
